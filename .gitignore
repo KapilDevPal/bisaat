@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Release signing (shared veerexa-school key) - never commit
+.secrets/
+credentials.json
+*.keystore
