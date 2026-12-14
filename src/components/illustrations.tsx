@@ -81,6 +81,15 @@ export function Avatar({ def, size = 48, ring = theme.gold, glow = false }: { de
   );
 }
 
+/** Points of a five-pointed star centred on (cx, cy), for SVG `Polygon`. */
+function star(cx: number, cy: number, r: number) {
+  return Array.from({ length: 10 }, (_, i) => {
+    const rad = i % 2 ? r * 0.38 : r;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    return `${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`;
+  }).join(' ');
+}
+
 /** Flags for the language picker. */
 export function Flag({ code, width = 64 }: { code: string; width?: number }) {
   const h = width * 0.66;
@@ -146,6 +155,95 @@ export function Flag({ code, width = 64 }: { code: string; width?: number }) {
           <>
             <Rect width={60} height={40} fill="#fff" />
             <Circle cx={30} cy={20} r={11} fill="#BC002D" />
+          </>
+        );
+      case 'it':
+        return (
+          <>
+            <Rect width={20} height={40} fill="#009246" />
+            <Rect x={20} width={20} height={40} fill="#fff" />
+            <Rect x={40} width={20} height={40} fill="#CE2B37" />
+          </>
+        );
+      case 'ru':
+        return (
+          <>
+            <Rect width={60} height={13.4} fill="#fff" />
+            <Rect y={13.3} width={60} height={13.4} fill="#0039A6" />
+            <Rect y={26.6} width={60} height={13.4} fill="#D52B1E" />
+          </>
+        );
+      case 'pl':
+        return (
+          <>
+            <Rect width={60} height={20} fill="#fff" />
+            <Rect y={20} width={60} height={20} fill="#DC143C" />
+          </>
+        );
+      case 'id':
+        return (
+          <>
+            <Rect width={60} height={20} fill="#CE1126" />
+            <Rect y={20} width={60} height={20} fill="#fff" />
+          </>
+        );
+      case 'tr':
+        return (
+          <>
+            <Rect width={60} height={40} fill="#E30A17" />
+            <Circle cx={23} cy={20} r={10} fill="#fff" />
+            <Circle cx={25.5} cy={20} r={8} fill="#E30A17" />
+            <Polygon points={star(37, 20, 5)} fill="#fff" />
+          </>
+        );
+      case 'zh':
+        return (
+          <>
+            <Rect width={60} height={40} fill="#DE2910" />
+            <Polygon points={star(11, 11, 6)} fill="#FFDE00" />
+            {[
+              [21, 4],
+              [24, 8],
+              [24, 13],
+              [21, 17],
+            ].map(([x, y]) => (
+              <Polygon key={`${x}-${y}`} points={star(x, y, 2)} fill="#FFDE00" />
+            ))}
+          </>
+        );
+      case 'ko':
+        return (
+          <>
+            <Rect width={60} height={40} fill="#fff" />
+            <Path d="M22 20 A8 8 0 0 1 38 20 A4 4 0 0 1 30 20 A4 4 0 0 0 22 20 Z" fill="#CD2E3A" />
+            <Path d="M22 20 A8 8 0 0 0 38 20 A4 4 0 0 0 30 20 A4 4 0 0 1 22 20 Z" fill="#0047A0" />
+            {[
+              [10, 8, -34],
+              [50, 8, 34],
+              [10, 32, 34],
+              [50, 32, -34],
+            ].map(([x, y, r]) => (
+              <G key={`${x}-${y}`} transform={`rotate(${r} ${x} ${y})`}>
+                {[-3, 0, 3].map((d) => (
+                  <Rect key={d} x={x - 5} y={y + d - 0.9} width={10} height={1.8} fill="#000" />
+                ))}
+              </G>
+            ))}
+          </>
+        );
+      case 'th':
+        return (
+          <>
+            <Rect width={60} height={40} fill="#A51931" />
+            <Rect y={6.6} width={60} height={26.8} fill="#F4F5F8" />
+            <Rect y={13.3} width={60} height={13.4} fill="#2D2A4A" />
+          </>
+        );
+      case 'vi':
+        return (
+          <>
+            <Rect width={60} height={40} fill="#DA251D" />
+            <Polygon points={star(30, 20, 10)} fill="#FFFF00" />
           </>
         );
       default:
