@@ -26,6 +26,8 @@ export default function Home() {
   const compact = height < 440;
   // Fit logo + menu into the height: the logo shrinks first, the buttons stay tappable.
   const logoScale = Math.max(0.55, Math.min(1, (height - 250) / 200));
+  // Tablets and unfolded foldables: grow the logo and menu with the screen instead of leaving them tiny.
+  const grow = Math.max(1, Math.min(1.6, width / 915, height / 412));
   const menu = [
     { label: t('home.story'), icon: 'book' as const, onPress: () => router.push('/story') },
     { label: t('home.tournament'), icon: 'trophy' as const, onPress: () => router.push('/tournament') },
@@ -55,16 +57,16 @@ export default function Home() {
           </View>
         </View>
 
-        <View style={[styles.center, { pointerEvents: 'box-none' }]}>
+        <View style={[styles.center, { pointerEvents: 'box-none', transform: [{ scale: grow }] }]}>
           <Animated.View entering={FadeInDown.duration(500)}>
             <Logo title={t('app.name')} tagline={t('app.tagline')} scale={logoScale} />
           </Animated.View>
           <View style={[styles.menu, { gap: compact ? 5 : 8, width: compact ? 240 : 270 }]}>
-            <Animated.View entering={FadeInUp.delay(150).springify().damping(14)}>
+            <Animated.View entering={FadeInUp.delay(150).duration(260)}>
               <Button label={t('home.play')} icon="play" onPress={() => router.push('/modes')} style={{ minHeight: compact ? 42 : 50 }} />
             </Animated.View>
             {menu.map((m, i) => (
-              <Animated.View key={m.label} entering={FadeInUp.delay(220 + i * 70).springify().damping(14)}>
+              <Animated.View key={m.label} entering={FadeInUp.delay(220 + i * 70).duration(260)}>
                 <Button label={m.label} icon={m.icon} variant="secondary" compact onPress={m.onPress} style={compact ? { minHeight: 32, paddingVertical: 4 } : undefined} />
               </Animated.View>
             ))}

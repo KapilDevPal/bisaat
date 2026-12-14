@@ -65,7 +65,7 @@ export function Piece({ spot, unit, stepMs, movable, onPress }: Props) {
   }, [index, pt.x, pt.y, size, unit, stepMs, color, x, y, d, lift]);
 
   useEffect(() => {
-    if (movable) pulse.value = withRepeat(withTiming(1, { duration: 650 }), -1, true);
+    if (movable) pulse.value = withRepeat(withTiming(1, { duration: 1000 }), -1, true);
     else {
       cancelAnimation(pulse);
       pulse.value = withTiming(0, { duration: 150 });
@@ -85,7 +85,7 @@ export function Piece({ spot, unit, stepMs, movable, onPress }: Props) {
     height: d.value * 1.45,
     borderRadius: d.value,
     opacity: 0.35 + pulse.value * 0.65,
-    transform: [{ scale: 0.9 + pulse.value * 0.15 }],
+    transform: [{ scale: 0.96 + pulse.value * 0.06 }],
   }));
   const body = useAnimatedStyle(() => ({ width: d.value, height: d.value, borderRadius: d.value / 2 }));
   return (

@@ -63,7 +63,7 @@ export function ResultModal({
       <View style={styles.backdrop}>
         {won && <Confetti />}
         <View style={styles.row}>
-          <Animated.View entering={ZoomIn.springify().damping(13)} style={styles.left}>
+          <Animated.View entering={ZoomIn.duration(300)} style={styles.left}>
             {won ? (
               <>
                 <Trophy size={130} />

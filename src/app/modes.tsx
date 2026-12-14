@@ -1,7 +1,7 @@
 import { Href, router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import Animated, { ZoomIn } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { playSound } from '../audio/feedback';
 import { WoodPanel } from '../components/art';
 import { ModeArt, ModePicture } from '../components/illustrations';
@@ -23,7 +23,7 @@ export default function Modes() {
     <Screen title={t('modes.title')} coins>
       <View style={styles.grid}>
         {MODES.map((m, i) => (
-          <Animated.View key={m.title} entering={ZoomIn.delay(i * 60).duration(300)} style={styles.cell}>
+          <Animated.View key={m.title} entering={FadeIn.delay(i * 40).duration(250)} style={styles.cell}>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={t(m.title)}

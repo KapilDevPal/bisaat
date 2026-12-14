@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useProgress } from '../store/progress';
 import { theme } from '../theme';
@@ -51,7 +51,7 @@ export function Screen({
               )}
             </View>
             {title ? (
-              <Animated.View entering={FadeInDown.springify().damping(13)}>
+              <Animated.View entering={FadeIn.duration(260)}>
                 <Plaque title={title} />
               </Animated.View>
             ) : (

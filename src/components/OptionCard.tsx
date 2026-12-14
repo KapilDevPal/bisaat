@@ -1,10 +1,10 @@
 import { ReactNode, useEffect } from 'react';
 import { Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { playSound } from '../audio/feedback';
 import { theme } from '../theme';
 
-/** A choice shown as a carved tile: picture, title and a one-line explanation. Springs when picked. */
+/** A choice shown as a carved tile: picture, title and a one-line explanation. Glows softly when picked. */
 export function OptionCard({
   selected,
   onPress,
@@ -22,14 +22,11 @@ export function OptionCard({
   style?: StyleProp<ViewStyle>;
   vertical?: boolean;
 }) {
-  const pop = useSharedValue(1);
   const glow = useSharedValue(selected ? 1 : 0);
   useEffect(() => {
     glow.value = withTiming(selected ? 1 : 0, { duration: 200 });
-    if (selected) pop.value = withSequence(withTiming(0.94, { duration: 70 }), withSpring(1, { damping: 8, stiffness: 260 }));
-  }, [selected, glow, pop]);
+  }, [selected, glow]);
   const anim = useAnimatedStyle(() => ({
-    transform: [{ scale: pop.value }],
     shadowOpacity: glow.value * 0.8,
   }));
 

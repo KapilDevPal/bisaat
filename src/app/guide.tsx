@@ -157,7 +157,7 @@ function Pulse({ children }: { children: ReactNode }) {
   useEffect(() => {
     t.value = withRepeat(withTiming(1, { duration: 650, easing: Easing.inOut(Easing.quad) }), -1, true);
   }, [t]);
-  const anim = useAnimatedStyle(() => ({ transform: [{ scale: 1 + t.value * 0.08 }], opacity: 0.75 + t.value * 0.25 }));
+  const anim = useAnimatedStyle(() => ({ transform: [{ scale: 1 + t.value * 0.03 }], opacity: 0.8 + t.value * 0.2 }));
   return <Animated.View style={anim}>{children}</Animated.View>;
 }
 

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { avatarDef, AVATARS, BOT_AVATAR_BY_NAME, BOT_AVATARS } from '../collection';
 import { HOME } from '../engine/board';
 import { GameState, PlayerConfig } from '../engine/types';
@@ -31,9 +31,9 @@ function PlayerCard({ game, index, player }: { game: GameState; index: number; p
   const teams = game.config.mode === 'team';
   const pulse = useSharedValue(0);
   useEffect(() => {
-    pulse.value = active ? withRepeat(withTiming(1, { duration: 800, easing: Easing.inOut(Easing.sin) }), -1, true) : withTiming(0, { duration: 200 });
+    pulse.value = withTiming(active ? 1 : 0, { duration: 250 });
   }, [active, pulse]);
-  const anim = useAnimatedStyle(() => ({ transform: [{ scale: 1 + pulse.value * 0.03 }], shadowOpacity: pulse.value * 0.9 }));
+  const anim = useAnimatedStyle(() => ({ shadowOpacity: pulse.value * 0.7 }));
   return (
     <Animated.View style={[styles.card, active && styles.active, anim]}>
       <Avatar def={avatarFor(game, index, mine)} size={40} ring={color.fill} glow={active} />

@@ -1,4 +1,4 @@
-import Animated, { FadeIn, FadeInLeft, FadeInRight, FadeInUp, LinearTransition } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInUp, LinearTransition } from 'react-native-reanimated';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -96,7 +96,7 @@ export default function Setup() {
         {/* Left: how the game is played */}
         <View style={styles.leftCol}>
           <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-            <Animated.View entering={FadeInLeft.delay(60).springify().damping(15)}>
+            <Animated.View entering={FadeIn.delay(60).duration(260)}>
               <Section dense title={t('setup.rules')}>
                 <OptionRow>
                   <OptionCard
@@ -117,7 +117,7 @@ export default function Setup() {
               </Section>
             </Animated.View>
 
-            <Animated.View entering={FadeInLeft.delay(130).springify().damping(15)}>
+            <Animated.View entering={FadeIn.delay(130).duration(260)}>
               <Section dense title={t('setup.dice')}>
                 <OptionRow>
                   <OptionCard
@@ -154,7 +154,7 @@ export default function Setup() {
             </Animated.View>
 
             {!teams && (
-              <Animated.View entering={FadeInLeft.delay(200).springify().damping(15)}>
+              <Animated.View entering={FadeIn.delay(200).duration(260)}>
                 <Section dense title={t('setup.players')}>
                   <OptionRow>
                     {[2, 3, 4].map((n) => (
@@ -173,7 +173,7 @@ export default function Setup() {
             )}
 
             {count === 2 && (
-              <Animated.View entering={FadeInLeft.delay(270).springify().damping(15)}>
+              <Animated.View entering={FadeIn.delay(270).duration(260)}>
                 <Section dense title={t('setup.style')}>
                   <OptionRow>
                     <OptionCard
@@ -196,7 +196,7 @@ export default function Setup() {
             )}
           </ScrollView>
           {/* Always in view, whatever the screen height. */}
-          <Animated.View entering={FadeInUp.delay(250).springify().damping(14)} style={styles.startBar}>
+          <Animated.View entering={FadeInUp.delay(250).duration(260)} style={styles.startBar}>
             <Button label={t('setup.start')} icon="play" onPress={onStart} />
           </Animated.View>
         </View>
@@ -213,7 +213,7 @@ export default function Setup() {
                     : AVATARS[i % 4];
               const ring = PIECE_COLORS[preview[i].colors[0]].fill;
               return (
-                <Animated.View key={i} entering={FadeInRight.delay(80 + i * 70).springify().damping(15)} layout={LinearTransition.springify()}>
+                <Animated.View key={i} entering={FadeIn.delay(80 + i * 70).duration(260)} layout={LinearTransition.duration(220)}>
                   <WoodPanel style={styles.seat} corners={false}>
                     <View style={styles.seatHead}>
                       <Avatar def={def} size={46} ring={ring} />

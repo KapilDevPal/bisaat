@@ -8,7 +8,6 @@ import Animated, {
   withDelay,
   withRepeat,
   withSequence,
-  withSpring,
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Ellipse, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -146,7 +145,7 @@ export function Cowrie3D({ up, w }: { up: boolean; w: number }) {
 }
 
 /**
- * Tumbles end over end while `rolling`, then drops onto the table with a bounce.
+ * Tumbles end over end while `rolling`, then settles softly onto the table.
  * `order` staggers the landing so the dice settle one after another.
  */
 function Tumble({ rolling, order, tilt, children }: { rolling: boolean; order: number; tilt: number; children: ReactNode }) {
@@ -159,22 +158,22 @@ function Tumble({ rolling, order, tilt, children }: { rolling: boolean; order: n
       spin.value = 0;
       spin.value = withRepeat(withTiming(360, { duration: 240 + order * 40, easing: Easing.linear }), -1, false);
       lift.value = withRepeat(
-        withSequence(withTiming(-10, { duration: 130, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 130, easing: Easing.in(Easing.quad) })),
+        withSequence(withTiming(-5, { duration: 130, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 130, easing: Easing.in(Easing.quad) })),
         -1,
         false,
       );
-      turn.value = withRepeat(withSequence(withTiming(tilt - 14, { duration: 160 }), withTiming(tilt + 14, { duration: 160 })), -1, true);
+      turn.value = withRepeat(withSequence(withTiming(tilt - 7, { duration: 160 }), withTiming(tilt + 7, { duration: 160 })), -1, true);
       return;
     }
     cancelAnimation(spin);
     cancelAnimation(lift);
     cancelAnimation(turn);
     // Land: finish the roll face up, drop with a bounce, settle at a slight angle.
-    spin.value = -110;
-    spin.value = withDelay(order * 90, withSpring(0, { damping: 9, stiffness: 140 }));
-    lift.value = -16;
-    lift.value = withDelay(order * 90, withSpring(0, { damping: 7, stiffness: 220 }));
-    turn.value = withDelay(order * 90, withSpring(tilt, { damping: 12 }));
+    spin.value = -50;
+    spin.value = withDelay(order * 60, withTiming(0, { duration: 260, easing: Easing.out(Easing.cubic) }));
+    lift.value = -6;
+    lift.value = withDelay(order * 60, withTiming(0, { duration: 220, easing: Easing.out(Easing.quad) }));
+    turn.value = withDelay(order * 60, withTiming(tilt, { duration: 260, easing: Easing.out(Easing.cubic) }));
   }, [rolling, order, tilt, spin, lift, turn]);
 
   const anim = useAnimatedStyle(() => ({

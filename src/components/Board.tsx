@@ -28,7 +28,7 @@ function Yard({ color, unit, active }: { color: Color; unit: number; active: boo
   const r = YARD_RADIUS * unit;
   const glow = useSharedValue(0);
   useEffect(() => {
-    glow.value = active ? withRepeat(withTiming(1, { duration: 900, easing: Easing.inOut(Easing.sin) }), -1, true) : withTiming(0, { duration: 250 });
+    glow.value = withTiming(active ? 1 : 0, { duration: 300 });
   }, [active, glow]);
   const anim = useAnimatedStyle(() => ({
     shadowOpacity: 0.35 + glow.value * 0.6,
@@ -60,9 +60,9 @@ function Yard({ color, unit, active }: { color: Color; unit: number; active: boo
 function Target({ pt, unit, color, onPress }: { pt: Pt; unit: number; color: Color; onPress: () => void }) {
   const t = useSharedValue(0);
   useEffect(() => {
-    t.value = withRepeat(withTiming(1, { duration: 700, easing: Easing.inOut(Easing.quad) }), -1, true);
+    t.value = withRepeat(withTiming(1, { duration: 1000, easing: Easing.inOut(Easing.quad) }), -1, true);
   }, [t]);
-  const anim = useAnimatedStyle(() => ({ transform: [{ scale: 0.82 + t.value * 0.2 }], opacity: 0.6 + t.value * 0.4 }));
+  const anim = useAnimatedStyle(() => ({ transform: [{ scale: 0.92 + t.value * 0.08 }], opacity: 0.7 + t.value * 0.3 }));
   const pc = PIECE_COLORS[color];
   return (
     <Pressable onPress={onPress} hitSlop={unit * 0.2} style={[styles.targetHit, { left: (pt.x - 0.5) * unit, top: (pt.y - 0.5) * unit, width: unit, height: unit }]}>

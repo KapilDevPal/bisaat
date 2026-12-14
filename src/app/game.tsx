@@ -12,7 +12,6 @@ import Animated, {
   withRepeat,
   withTiming,
   LinearTransition,
-  ZoomIn,
 } from 'react-native-reanimated';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { chooseMove } from '../ai/bot';
@@ -70,9 +69,9 @@ export default function GameScreen() {
 function Breathe({ on, children }: { on: boolean; children: React.ReactNode }) {
   const t = useSharedValue(0);
   useEffect(() => {
-    t.value = on ? withRepeat(withTiming(1, { duration: 750, easing: Easing.inOut(Easing.sin) }), -1, true) : withTiming(0, { duration: 150 });
+    t.value = on ? withRepeat(withTiming(1, { duration: 1200, easing: Easing.inOut(Easing.sin) }), -1, true) : withTiming(0, { duration: 150 });
   }, [on, t]);
-  const anim = useAnimatedStyle(() => ({ transform: [{ scale: 1 + t.value * 0.05 }] }));
+  const anim = useAnimatedStyle(() => ({ transform: [{ scale: 1 + t.value * 0.02 }] }));
   return <Animated.View style={anim}>{children}</Animated.View>;
 }
 
@@ -352,7 +351,7 @@ function GameView({ game }: { game: GameState }) {
   const crowded = n > 2 && height < 460;
   const dieWidth = crowded ? 66 : 84;
   const turnPanel = finished ? null : (
-    <Animated.View key={`turn-${game.current}`} entering={ZoomIn.springify().damping(15)} style={styles.turnWrap}>
+    <Animated.View key={`turn-${game.current}`} entering={FadeIn.duration(220)} style={styles.turnWrap}>
       <View style={styles.pointer} />
       <WoodPanel style={styles.turnPanel} radius={16} corners={false}>
         {hint ? (
@@ -387,7 +386,7 @@ function GameView({ game }: { game: GameState }) {
   );
   const column = (indices: number[]) =>
     indices.map((i) => (
-      <Animated.View key={i} layout={LinearTransition.springify().damping(16)} style={{ gap: 4 }}>
+      <Animated.View key={i} layout={LinearTransition.duration(220)} style={{ gap: 4 }}>
         <PlayerPanel game={game} indices={[i]} />
         {i === game.current && turnPanel}
       </Animated.View>
