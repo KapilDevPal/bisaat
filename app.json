@@ -2,6 +2,7 @@
   "expo": {
     "name": "Chausar",
     "slug": "Chaupar",
+    "owner": "akcatalyst",
     "version": "1.0.0",
     "orientation": "landscape",
     "icon": "./assets/icon.png",
@@ -36,6 +37,11 @@
       "./plugins/withReleaseSigning"
     ],
     "scheme": "chaupar",
-    "backgroundColor": "#1E0B08"
+    "backgroundColor": "#1E0B08",
+    "extra": {
+      "eas": {
+        "projectId": "363d568b-0485-48b0-9fbc-0dd925b85226"
+      }
+    }
   }
 }

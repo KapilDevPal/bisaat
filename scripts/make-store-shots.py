@@ -190,20 +190,28 @@ def feature_graphic():
 
 
 def main():
-    feature_graphic()
+    only = sys.argv[2:] 
+    if not only:
+        feature_graphic()
     targets = [
         ('gp-phone', (1920, 1080), 'google-play/phone', ORDER),
         ('fold-1x1', (2160, 2160), 'google-play/foldable', ['game', 'home', 'modes']),
         ('fold-4x3', (2400, 1800), 'google-play/foldable', ['game', 'setup', 'guide']),
+        ('ios-6.3', (2622, 1206), 'app-store/iphone-6.3', ORDER),
+        ('ios-6.1', (2556, 1179), 'app-store/iphone-6.1', ORDER),
         ('ios-6.9', (2868, 1320), 'app-store/iphone-6.9', ORDER),
         ('ios-6.5', (2778, 1284), 'app-store/iphone-6.5', ORDER),
         ('ipad-13', (2752, 2064), 'app-store/ipad-13', ORDER),
     ]
     for src, size, dest, names in targets:
+        if not os.path.isdir(os.path.join(RAW, src)) or (only and src not in only):
+            continue
         tag = f'{size[0]}x{size[1]}'
         for i, name in enumerate(names, 1):
             img = landscape_frame(size, load(src, name), CAPTIONS[name])
             save(img, os.path.join(OUT, dest, f'{i:02d}-{name}-{tag}.png'))
+    if only or not os.path.isdir(os.path.join(RAW, 'gp-phone')):
+        return
     port = portrait_stack((1200, 1920), [load('gp-phone', 'game'), load('gp-phone', 'modes')], [CAPTIONS['game'], CAPTIONS['modes']])
     save(port, os.path.join(OUT, 'google-play/foldable', '07-folded-portrait-1200x1920.png'))
 
